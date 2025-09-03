@@ -1,0 +1,207 @@
+name: "Inspection_mission.yaml"
+path: ''
+root_name: "Sequence"
+nodes: 
+  - 
+    module: "ros_bt_py.nodes.sequence"
+    node_class: "Sequence"
+    version: "0.9.0"
+    max_children: -1
+    name: "Sequence"
+    child_names: 
+      - Navigation Subtree
+      - Fallback_2
+      - Fallback_3
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.subtree"
+    node_class: "Subtree"
+    version: "0.9.0"
+    max_children: 0
+    name: "Navigation Subtree"
+    child_names: []
+    options: 
+      - 
+        key: "subtree_path"
+        serialized_value: "\"package://tutorial_behaviors/src/tutorial_behaviors/trees/Navigation_subtree.yaml\""
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+      - 
+        key: "use_io_nodes"
+        serialized_value: "true"
+        serialized_type: "{\"py/type\": \"__builtin__.bool\"}"
+    inputs: []
+    outputs: 
+      - 
+        key: "load_success"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.bool\"}"
+      - 
+        key: "load_error_msg"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.fallback"
+    node_class: "Fallback"
+    version: "0.9.0"
+    max_children: -1
+    name: "Fallback_2"
+    child_names: 
+      - Camera On
+      - Sequence_2
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.condition_node"
+    node_class: "ConditionNode"
+    version: "2.0.0"
+    max_children: 0
+    name: "Camera On"
+    child_names: []
+    options: 
+      - 
+        key: "param_name"
+        serialized_value: "\"camera_on_status\""
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    inputs: []
+    outputs: 
+      - 
+        key: "output"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.sequence"
+    node_class: "Sequence"
+    version: "0.9.0"
+    max_children: -1
+    name: "Sequence_2"
+    child_names: 
+      - LaunchCamera
+      - Wait
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.launch_camera"
+    node_class: "LaunchCamera"
+    version: "2.0.0"
+    max_children: 0
+    name: "LaunchCamera"
+    child_names: []
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.wait"
+    node_class: "Wait"
+    version: "0.9.1"
+    max_children: 0
+    name: "Wait"
+    child_names: []
+    options: 
+      - 
+        key: "seconds_to_wait"
+        serialized_value: "1.2"
+        serialized_type: "{\"py/type\": \"__builtin__.float\"}"
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.fallback"
+    node_class: "Fallback"
+    version: "0.9.0"
+    max_children: -1
+    name: "Fallback_3"
+    child_names: 
+      - Object Detection On
+      - Sequence_3
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.condition_node"
+    node_class: "ConditionNode"
+    version: "2.0.0"
+    max_children: 0
+    name: "Object Detection On"
+    child_names: []
+    options: 
+      - 
+        key: "param_name"
+        serialized_value: "\"object_detection_status\""
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    inputs: []
+    outputs: 
+      - 
+        key: "output"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.sequence"
+    node_class: "Sequence"
+    version: "0.9.0"
+    max_children: -1
+    name: "Sequence_3"
+    child_names: 
+      - LaunchObjectDetection
+      - Wait_2
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.launch_object_detection"
+    node_class: "LaunchObjectDetection"
+    version: "2.0.0"
+    max_children: 0
+    name: "LaunchObjectDetection"
+    child_names: []
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.wait"
+    node_class: "Wait"
+    version: "0.9.1"
+    max_children: 0
+    name: "Wait_2"
+    child_names: []
+    options: 
+      - 
+        key: "seconds_to_wait"
+        serialized_value: "1.2"
+        serialized_type: "{\"py/type\": \"__builtin__.float\"}"
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+data_wirings: []
+tick_frequency_hz: 10.0
+state: "EDITABLE"
+public_node_data: 
+  - 
+    node_name: "Navigation Subtree"
+    data_kind: "outputs"
+    data_key: "load_success"
+  - 
+    node_name: "Navigation Subtree"
+    data_kind: "outputs"
+    data_key: "load_error_msg"
+  - 
+    node_name: "Camera On"
+    data_kind: "outputs"
+    data_key: "output"
+  - 
+    node_name: "Object Detection On"
+    data_kind: "outputs"
+    data_key: "output"

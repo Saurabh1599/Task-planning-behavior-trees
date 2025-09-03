@@ -1,0 +1,164 @@
+name: "Navigation_subtree.yaml"
+path: ''
+root_name: "Fallback"
+nodes: 
+  - 
+    module: "ros_bt_py.nodes.fallback"
+    node_class: "Fallback"
+    version: "0.9.0"
+    max_children: -1
+    name: "Fallback"
+    child_names: 
+      - Inverter
+      - Fallback_2
+      - NavigationRecovery
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.decorators"
+    node_class: "Inverter"
+    version: "0.9.0"
+    max_children: 1
+    name: "Inverter"
+    child_names: 
+      - Goal received
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.condition_node"
+    node_class: "ConditionNode"
+    version: "2.0.0"
+    max_children: 0
+    name: "Goal received"
+    child_names: []
+    options: 
+      - 
+        key: "param_name"
+        serialized_value: "\"goal_received_status\""
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    inputs: []
+    outputs: 
+      - 
+        key: "output"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.fallback"
+    node_class: "Fallback"
+    version: "0.9.0"
+    max_children: -1
+    name: "Fallback_2"
+    child_names: 
+      - Goal Reached
+      - Sequence
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.condition_node"
+    node_class: "ConditionNode"
+    version: "2.0.0"
+    max_children: 0
+    name: "Goal Reached"
+    child_names: []
+    options: 
+      - 
+        key: "param_name"
+        serialized_value: "\"goal_reached_status\""
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    inputs: []
+    outputs: 
+      - 
+        key: "output"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    state: "SHUTDOWN"
+  - 
+    module: "ros_bt_py.nodes.sequence"
+    node_class: "Sequence"
+    version: "0.9.0"
+    max_children: -1
+    name: "Sequence"
+    child_names: 
+      - PlanGoal
+      - MoveToGoal
+    options: []
+    inputs: []
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.plan_goal"
+    node_class: "PlanGoal"
+    version: "2.0.0"
+    max_children: 0
+    name: "PlanGoal"
+    child_names: []
+    options: []
+    inputs: []
+    outputs: 
+      - 
+        key: "client"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"actionlib.simple_action_client.SimpleActionClient\"}"
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.move_to_goal"
+    node_class: "MoveToGoal"
+    version: "2.0.0"
+    max_children: 0
+    name: "MoveToGoal"
+    child_names: []
+    options: []
+    inputs: 
+      - 
+        key: "client"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"actionlib.simple_action_client.SimpleActionClient\"}"
+    outputs: []
+    state: "SHUTDOWN"
+  - 
+    module: "tutorial_behaviors.nodes.navigation_recovery"
+    node_class: "NavigationRecovery"
+    version: "2.0.0"
+    max_children: 0
+    name: "NavigationRecovery"
+    child_names: []
+    options: []
+    inputs: []
+    outputs: 
+      - 
+        key: "output"
+        serialized_value: "null"
+        serialized_type: "{\"py/type\": \"__builtin__.str\"}"
+    state: "SHUTDOWN"
+data_wirings: 
+  - 
+    source: 
+      node_name: "PlanGoal"
+      data_kind: "outputs"
+      data_key: "client"
+    target: 
+      node_name: "MoveToGoal"
+      data_kind: "inputs"
+      data_key: "client"
+tick_frequency_hz: 10.0
+state: "EDITABLE"
+public_node_data: 
+  - 
+    node_name: "Goal received"
+    data_kind: "outputs"
+    data_key: "output"
+  - 
+    node_name: "Goal Reached"
+    data_kind: "outputs"
+    data_key: "output"
+  - 
+    node_name: "NavigationRecovery"
+    data_kind: "outputs"
+    data_key: "output"

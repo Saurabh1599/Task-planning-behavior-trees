@@ -1,0 +1,181 @@
+% description: Article Template Using KOMA Script Article Class
+% Select the options by removing % in front of the option  
+% Documentation of the KOMA script package: scrguide
+
+%%%%%%%%%%%%%%%%   Layout-Options   %%%%%%%%%%%%%%%%%%%
+
+\documentclass[%
+paper=a4,							% choose paper size
+fontsize=11pt,						% Fontsize (12pt, 11pt (Standard))
+%BCOR1cm,							% Binding correction, e.g. 1 cm
+%DIVcalc,							% page layout (Satzspiegelberechnung)
+oneside,							% twoside = double-sided printing, oneside = one-sided
+%leqno,   							% Equation numbering on the left
+%fleqn,								% Output of equations left-aligned
+]
+{scrreprt}
+
+\usepackage[left=3cm, right=3cm, top=3cm, bottom=2.5cm]{geometry} % margin settings 
+\geometry{bottom=30mm}        		% adjusting the page number on the bottom
+\usepackage[headsepline]{scrlayer-scrpage} % Header/Footer line on/off
+\usepackage{amsmath}		% to read the citation of the formulas
+%\usepackage{listings}		% source code printing environment
+\usepackage{Array}			% extends tabular environments
+\usepackage{lscape} 		% rotation of tables on a page
+\usepackage{pdflscape} 		% rotation of a page
+\usepackage{afterpage} 		% execute command after the next page break
+\usepackage{capt-of}   		% putting caption to something that´s not a float
+\usepackage{longtable} 		% for tables over multiple pages
+%\usepackage{footmisc} 		% same footnotes several times in different places
+\usepackage{tikz}			% drawing program
+\usetikzlibrary{shapes,snakes}
+\usepackage{float}			% place float environments at exactly the give position with the [H] parameter.
+\usepackage{blindtext}		% Dummy text
+\usepackage{lipsum}			% Dummy text
+\usepackage{caption} 		% customise captions in floating environments
+\usepackage{subcaption}		% only works together with package 'caption', allows labeling of tables/graphics side by side
+\usepackage[section]{placeins} 
+\usepackage[titles]{tocloft}	% control of the typographic design of toc/list of figures/list of tables...
+\usepackage{footnote} 		% provides and expands footnote environment
+\usepackage{pdfpages}		% include pdfs in latex
+\usepackage[onehalfspacing]{setspace} % Adjust line spacing (e.g. on the titlepage)
+%\usepackage{multibib} 		% Multibib is a LaTeX package that is used to create multiple bibliographies in a paper.
+\usepackage{paralist}		% prevents spacing between point in enumerations
+\usepackage{graphicx}       % is neede for loading graphics 
+\usepackage{booktabs}       % to read the tabular function
+\usepackage[numbers,sort,compress]{natbib}
+%\usepackage{siunitx}  				% Si Einheiten
+\usepackage[hidelinks]{hyperref}	% hide colored pdf links
+\usepackage{acronym}          		% Einbinden des Abkürzungsverzeichnis
+\RequirePackage{titletoc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+%%%%%%%%%   Options for German Language Use  %%%%%%%%%%%
+%\usepackage[ngerman]{babel}		% deutsche Spracheinstellungen
+\usepackage[T1]{fontenc}		% deutsche Schriftarteinstellungen
+\usepackage[german=guillemets]{csquotes}	% deutscher Stil Zitat
+\usepackage{lmodern}         		% Type1-font for non-english texts         						
+%\sisetup{locale = DE}		 		% Si auf deutsche Konvention definiert
+
+%%% Options for hyphenation. \hyphenation {} makes it possible to define how words are seperated. %%%
+\hyphenation{Thesis}
+\hyphenation{Informa-tion}
+
+%%%%% Changing TOC title from 'Contents' to 'TOC' %%%%%
+\addto\captionsenglish{
+	\renewcommand{\contentsname}
+	{Table of Contents}
+}
+
+%%%%%%%%%%%%%%  Start of the document   %%%%%%%%%%%%%%%%%
+
+\begin{document}
+		
+\setlength{\parindent}{0em} 	% prevents indenting the text at the beginning of each paragraph
+
+%%%%%%%%%%%%% Header and Footer Options %%%%%%%%%%%%%%
+\pagestyle{scrheadings}
+\clearpairofpagestyles			% delete all definitions
+
+% one-sided printing
+\ohead{\headmark}				% header on the right, header text 
+\automark{chapter}				% header text = chapter name
+\cfoot[\pagemark]{\pagemark}	% footer, page number on the bottom in the center [for plain-style]{for headings-style}		
+
+% double-sided printing
+%\automark[section]{chapter}	% header text [right page]{left page}
+
+%%%%%%%%%%%%%%% Titlepage Options %%%%%%%%%%%%%%%%%
+\newgeometry{lmargin={2.5cm},rmargin={2.5cm},tmargin={2.5cm},bmargin={2.5cm}}
+
+% definition of commands with personal information	
+\newcommand{\thesisType}{Bachelor/Master Thesis}
+%\newcommand{\lectureName}{}
+\newcommand{\thesisTitle}{Example of a Title of a Thesis written at the Institute of Digital and Autonomous Construction}
+\newcommand{\thesisTitleGerman}{(German Thesis Title)}
+\newcommand{\Author}{First Name Last Name}
+\newcommand{\MatriculationNumber}{xxxxx}
+\newcommand{\submissionDate}{\today}
+\newcommand{\firstExaminer}{Prof. Dr.-Ing. Kay Smarsly}
+\newcommand{\secondExaminer}{Title First Name Last Name}
+\newcommand{\supervisor}{Title First Name Last Name}
+
+\pagenumbering{Roman}			% page numbering roman
+\newpage
+
+\include{chapters/titlepage}	% include titlepage
+
+\restoregeometry				% restore margin settings for whole document
+
+%%%%%%%%%% Include Thesis Assignment %%%%%%%%%%%%
+\includepdf[scale=1, pages=-]{Thesis_Assignment.pdf}	% pages=1, if only first page is to be included
+\clearpage
+
+%%%%%%%%%% Abstract %%%%%%%%%%%%
+\include{chapters/abstract}
+\clearpage
+
+%%%%%%%%%% Statutory Declaration %%%%%%%%%%%
+\include{chapters/statutory_declaration}
+\clearpage
+
+%%%%%%%%%%     Directories     %%%%%%%%%%%%%%%
+\tableofcontents				% Table of contents
+\clearpage
+
+\listoftables		% List of tables
+\addcontentsline{toc}{chapter}{List of Tables}
+\clearpage
+
+\listoffigures		% List of figures
+\addcontentsline{toc}{chapter}{List of Figures}
+\clearpage
+
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\include{chapters/list_of_abbreviations}	% List of abbreviations
+\clearpage
+
+%%%% Options for merging List of Tables and List of Figures %%%%
+%\makeatletter
+%\renewcommand\ext@table{lof}
+%\makeatother
+
+% Putting "Fig. " and "Tab. " in front of directory number:
+%\renewcommand{\cftfigpresnum}{Fig. }
+%\renewcommand{\cfttabpresnum}{Tab. }
+%\settowidth{\cftfignumwidth}{Fig. 10\quad}
+%\settowidth{\cfttabnumwidth}{Fig. 10\quad}
+
+%\renewcommand\listfigurename{List of Figures and Tables}
+%\listoffigures						% List of Figures and Tables
+
+
+\pagenumbering{arabic}				% page numbering arabic
+\setcounter{page}{1}				% adjust counter
+
+\include{chapters/Introduction}
+\include{chapters/Chapter_2}
+\include{chapters/Chapter_3}
+\include{chapters/Chapter_4}
+\include{chapters/Conclusion_Outlook}
+\cleardoublepage
+
+%%%%%%%%  References (based on the use of Citavi) %%%%%%%%%%%
+
+\nocite{*}			% to also show references if not quoted yet 
+\clearpage
+
+\renewcommand\bibname{References}
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{dinat}	
+\bibliography{literature.bib}	
+
+\newpage
+\pagenumbering{roman}
+%\setcounter{page}{10}
+
+%%%%%%%%%%%%%%%%%%%%%%%%% Annex %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\include{chapters/Annex}
+
+\end{document}

@@ -1,0 +1,6 @@
+goal_received_status: "true"
+goal_reached_status: "false"
+camera_on_status: "false"
+object_detection_status: "false"
+camera_topic: ""
+image_file_name: ""
